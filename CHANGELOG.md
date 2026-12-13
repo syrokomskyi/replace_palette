@@ -3,6 +3,11 @@
 All notable changes to the project `ReplacePalette` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Fixed a performance pathology in `Dresser.dress`: the event loop was released every 60 pixels, so a photo spent nearly all the time in timer scheduling (minutes for a large image). The chunk is now 8192 pixels — still responsive, negligible overhead.
+- Gave the heavy integration test an explicit timeout.
+
 ## 0.1.4
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.

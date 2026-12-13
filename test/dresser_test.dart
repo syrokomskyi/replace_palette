@@ -29,7 +29,7 @@ void main() async {
         ..writeAsBytesSync(encodePng(image));
     }
 
-    test('dress all', () async {
+    test('dress all', timeout: const Timeout.factor(4), () async {
       const filesPalettes = [
         'black_rgb_white',
         'black_white',

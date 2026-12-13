@@ -26,9 +26,11 @@ class Dresser {
           ..g = c.g
           ..b = c.b;
 
-        // to release the UI
+        // to release the UI;
+        // a timer yield costs ~1 ms, so the chunk should be large enough
+        // to keep the overhead negligible yet small enough to stay responsive
         ++i;
-        if (i % 60 == 0) {
+        if (i % 8192 == 0) {
           await Future<dynamic>.delayed(const Duration(microseconds: 0));
         }
       }
