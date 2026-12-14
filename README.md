@@ -1,7 +1,15 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/replace_palette/master/images/warpgogol-mark.png) open engineering
 
 Recolor images to a fixed palette in Dart: every pixel is replaced by the nearest palette color, with color-model-aware distance and per-color caching.
 The palette is the contract — output colors come exclusively from it, so palette choice defines the artistic result.
+
+API fingerprint:
+
+```dart
+final palette = UniPalette<int>.file('my_palette.json', ColorModel.rgb);
+final dresser = const Dresser();
+final image = await dresser.dressFile(File('source.webp'), palette);
+```
 
 [![Pub version](https://img.shields.io/pub/v/replace_palette.svg)](https://pub.dev/packages/replace_palette)
 [![CI](https://github.com/syrokomskyi/replace_palette/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/replace_palette/actions/workflows/dart-ci.yml)
@@ -11,17 +19,29 @@ The palette is the contract — output colors come exclusively from it, so palet
 
 ## Quick start
 
-### AI-agent-assisted use
+### For coding agents
 
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
+Copy a task into your coding agent.
 
-**Integrate the package into your project:**
+**Integrate the package:**
 
-> Add the Dart package `replace_palette` to this project. Use `package:replace_palette/replace_palette.dart` and the package's `Dresser` class instead of handwritten pixel-mapping code. Create a minimal working example and make any required `pubspec.yaml` changes.
+```text
+Add the Dart package `replace_palette` to this project.
+
+Inspect the installed package version and public API. Use `package:replace_palette/replace_palette.dart` and the package's `Dresser` class instead of handwritten pixel-mapping code while preserving existing behavior. Handle relevant failures and resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 **Recolor sprite assets to a limited palette:**
 
-> Recolor image assets to a fixed color palette with `replace_palette` in a Dart application. Load a palette from JSON, convert source images to the nearest palette colors, write the results as PNG files, and make any required project changes.
+```text
+Recolor image assets to a fixed color palette with `replace_palette` in a Dart application.
+
+Load a palette from JSON, convert source images to the nearest palette colors, write the results as PNG files, and use small existing or newly created image fixtures.
+
+Inspect the installed package version and public API before changing code. Preserve existing behavior, handle relevant failures and resource ownership, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 ### Deterministic setup
 
@@ -34,14 +54,32 @@ dart pub add replace_palette
 Import it:
 
 ```dart
+import 'dart:convert';
+
 import 'package:replace_palette/replace_palette.dart';
+import 'package:uni_color_name/uni_color_name.dart';
 ```
 
+Recolor an embedded one-pixel PNG with an in-memory two-color palette:
+
 ```dart
-final palette = UniPalette<int>.file('my_palette.json', ColorModel.rgb);
-final image = await const Dresser().dressFile(File('source.webp'), palette);
-File('result.png').writeAsBytesSync(encodePng(image));
+final palette = UniPalette<int>.iterableInt(
+  [0xff000000, 0xffffffff],
+  ColorModel.rgb,
+);
+final pngBytes = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ'
+  'AAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+);
+final image = await const Dresser().dressBytes(pngBytes, palette);
+print('${image.width}x${image.height}');
 ```
+
+```text
+1x1
+```
+
+The embedded bytes make the smoke path reproducible without asset files. Use `UniPalette.file` and `dressFile` for real palette and image files.
 
 ## Capability map
 
@@ -115,7 +153,7 @@ The input stays untouched in format terms — decoding is `image`-package territ
 
 Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 The library imports `dart:io` for its file entry points and therefore runs on the Dart VM and Flutter, not in the browser — even though the byte- and image-level operations are platform-neutral.
 
@@ -126,6 +164,8 @@ The distance strategy decides what "nearest" means. The default squared-RGB dist
 ## Verification
 
 CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+The workflow does not measure coverage, test the lower Dart SDK bound, or run matrix builds across operating systems.
 
 See [Dart CI](https://github.com/syrokomskyi/replace_palette/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/replace_palette/tree/master/test).
 
@@ -144,10 +184,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/replace_palette/master/images/warpgogol-mark.png) open engineering
