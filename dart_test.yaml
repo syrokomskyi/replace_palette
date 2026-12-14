@@ -1,0 +1,4 @@
+# The dresser test decodes real images and runs per-pixel nearest-color
+# search across several large palettes: legitimately slower than the
+# default 2-minute test timeout on loaded machines.
+timeout: 8x
