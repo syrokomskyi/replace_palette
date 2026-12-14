@@ -1,21 +1,19 @@
 # Example
 
-## Getting Started
+This example demonstrates `replace_palette` in a single-file Dart program: the colorful swirl fixture is recolored against two bundled palettes — black-and-white and Faber-Castell 36.
 
-This is a starting point for the examples of this package.
+## Prerequisites
 
-A few resources to get you started if this is your first project.
+- A Dart SDK matching the package constraint in `pubspec.yaml`.
+- Package dependencies installed in the repository root.
 
-### Dart
+## Run
 
-- [Get the Dart SDK](https://dart.dev/get-dart)
-- [Online documentation](https://dart.dev/guides)
-- [Learn Dart in Y minutes](https://learnxinyminutes.com/docs/dart)
+From the package repository root:
 
-### Flutter
+```sh
+dart pub get
+cd example && dart main.dart
+```
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
-- [Online documentation](https://flutter.dev/doc)
-- [Awesome Flutter](https://github.com/Solido/awesome-flutter)
-- [The ultimate Flutter resources](https://github.com/yassine-bennkhay/Ultimate-Flutter-Resources)
+The program reads `example/data/colorful_swirl.webp` plus the palettes in `example/palettes/` and writes the recolored PNGs into `_output/` at the repository root — the same images displayed in the package README. The example source is `example/main.dart`; it resolves the package through the repository root rather than its own `pubspec.yaml`.

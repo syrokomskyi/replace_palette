@@ -1,8 +1,7 @@
 name: replace_palette
 description: >-
-  Replaces the color palette in an image, respecting the color models.
-  The easy-to-use and well-tested package.
-repository: https://github.com/signmotion/replace_palette
+  Recolors images to a fixed palette: every pixel is replaced by the nearest palette color, with color-model-aware distance.
+repository: https://github.com/syrokomskyi/replace_palette
 topics:
   - palette
   - color

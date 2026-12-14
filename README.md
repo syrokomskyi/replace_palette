@@ -1,36 +1,41 @@
-# Replace Color Palette
+[warpgogol®](https://warpgogol.com) · open engineering
 
-![SDK version](https://badgen.net/pub/sdk-version/replace_palette?style=for-the-badge)
-![Supported platforms](https://badgen.net/pub/flutter-platform/replace_palette?style=for-the-badge)
-![Supported SDKs](https://badgen.net/pub/dart-platform/replace_palette?style=for-the-badge)
+Recolor images to a fixed palette in Dart: every pixel is replaced by the nearest palette color, with color-model-aware distance and per-color caching.
+The palette is the contract — output colors come exclusively from it, so palette choice defines the artistic result.
 
-![Cover - Replace Color Palette](https://raw.githubusercontent.com/syrokomskyi/replace_palette/master/images/cover.webp)
+[![Pub version](https://img.shields.io/pub/v/replace_palette.svg)](https://pub.dev/packages/replace_palette)
+[![CI](https://github.com/syrokomskyi/replace_palette/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/replace_palette/actions/workflows/dart-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/replace_palette)](https://pub.dev/packages/replace_palette/score)
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/replace_palette.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/replace_palette)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/replace_palette?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/replace_palette)
-[![Publisher](https://img.shields.io/pub/publisher/replace_palette?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
+[pub.dev](https://pub.dev/packages/replace_palette) | [API reference](https://pub.dev/documentation/replace_palette/latest/) | [Repository](https://github.com/syrokomskyi/replace_palette) | [License](https://github.com/syrokomskyi/replace_palette/blob/master/LICENSE)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/replace_palette/dart-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/replace_palette/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/replace_palette?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/replace_palette/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/replace_palette?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/replace_palette/issues)
-[![Pub Score](https://img.shields.io/pub/points/replace_palette?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/replace_palette/score)
+## Quick start
 
-Replaces the color palette in an image, respecting the color models.
-The easy-to-use and [well-tested](https://github.com/syrokomskyi/replace_palette/tree/master/test) package.
-Feel free to use it in your awesome project.
+### AI-agent-assisted use
 
-[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/replace_palette/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/replace_palette)
+Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
 
-Share some ❤️ and star repo to support the [Replace Color Palette](https://github.com/syrokomskyi/replace_palette).
+**Integrate the package into your project:**
 
-_If you write an article about **ReplaceColorPalette** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
+> Add the Dart package `replace_palette` to this project. Use `package:replace_palette/replace_palette.dart` and the package's `Dresser` class instead of handwritten pixel-mapping code. Create a minimal working example and make any required `pubspec.yaml` changes.
 
-## 🚀 Usage
+**Recolor sprite assets to a limited palette:**
 
-### Original Source
+> Recolor image assets to a fixed color palette with `replace_palette` in a Dart application. Load a palette from JSON, convert source images to the nearest palette colors, write the results as PNG files, and make any required project changes.
 
-![Source image](https://raw.githubusercontent.com/syrokomskyi/replace_palette/master/images/colorful_swirl.webp)
+### Deterministic setup
+
+Install the package:
+
+```sh
+dart pub add replace_palette
+```
+
+Import it:
+
+```dart
+import 'package:replace_palette/replace_palette.dart';
+```
 
 ```dart
 final palette = UniPalette<int>.file('my_palette.json', ColorModel.rgb);
@@ -38,61 +43,111 @@ final image = await const Dresser().dressFile(File('source.webp'), palette);
 File('result.png').writeAsBytesSync(encodePng(image));
 ```
 
-⬇️
+## Capability map
 
-### Faber Castell 36 Palette
+| Member | Kind | Description |
+| --- | --- | --- |
+| `Dresser` | class | Entry point; constructed with the color-distance strategy. |
+| `dress` | method | Recolors a decoded `Image`, frame by frame and pixel by pixel. |
+| `dressBytes` | method | Decodes image bytes and recolors them. |
+| `dressFile` | method | Reads an image file and recolors it. |
+| `distance` | parameter | The color-distance strategy; `RgbColorSquareDistance` by default. |
+| `UniPalette` | dependency | Palette type supplied by `uni_color_name`; loaded from JSON arrays of color triplets. |
 
-![Faber Castell 36 Palette - Result image](https://raw.githubusercontent.com/syrokomskyi/replace_palette/master/images/colorful_swirl_faber_castell_36.png)
+Internals worth knowing: nearest colors are resolved through `uni_color_name`, every resolved color is cached, and the loop yields to the event queue every 8192 pixels so Flutter UI stays responsive.
 
-### Black and White Palette
+## Usage
 
-![Black and White Palette - Result image](https://raw.githubusercontent.com/syrokomskyi/replace_palette/master/images/colorful_swirl_black_white.png)
+The examples assume the imports:
 
-## ✨ What's New
+```dart
+import 'dart:io';
 
-Look at [changelog](https://pub.dev/packages/replace_palette/changelog).
+import 'package:image/image.dart';
+import 'package:replace_palette/replace_palette.dart';
+import 'package:uni_color_name/uni_color_name.dart';
+```
 
-## 👋 Welcome
+### What the transformation looks like
 
-If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/replace_palette/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/replace_palette/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+The source image — a colorful swirl:
 
-Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
+![Source image — a colorful swirl](https://raw.githubusercontent.com/syrokomskyi/replace_palette/master/images/colorful_swirl.webp)
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+Recolored to the Faber-Castell 36 palette:
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
-- [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
+![Result with the Faber-Castell 36 palette](https://raw.githubusercontent.com/syrokomskyi/replace_palette/master/images/colorful_swirl_faber_castell_36.png)
 
-The package **ReplaceColorPalette** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/replace_palette). Feel free to report issues
-or create a pull-request there.
+Recolored to a black-and-white palette:
 
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/replace_palette).
+![Result with the black-and-white palette](https://raw.githubusercontent.com/syrokomskyi/replace_palette/master/images/colorful_swirl_black_white.png)
 
-And here is a curated list of how you can help:
+The palette alone decides the character of the output: the same source reads as a colored-pencil drawing or as high-contrast monochrome.
 
-- Documenting the undocumented. Whenever you come across a class, property, or method within our codebase that you're familiar with and notice it lacks documentation, kindly spare a couple of minutes to jot down some helpful notes for your fellow developers.
-- Refining the code. While I'm aware it's primarily my responsibility to refactor the code, I wholeheartedly welcome any contributions you're willing to make in this area. Your insights and improvements are appreciated!
-- Constructive code reviews. Should you discover a more efficient approach to achieve something, I'm all ears. Your suggestions for enhancement are invaluable.
-- Sharing your examples. If you've experimented with our use cases or have crafted some examples of your own, feel free to add them to the `example` directory. Your practical insights can enrich our resource pool.
-- Fix typos/grammar mistakes.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request.
+### Palette files
 
-## ✅ TODO (perhaps)
+A palette is a JSON array of RGB triplets:
 
-Once you start using the **ReplaceColorPalette**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
+```json
+[
+  [0, 0, 0],
+  [255, 255, 255]
+]
+```
 
-- Respect the other colour models.
-- Example for named colors with [UniColorName package](https://github.com/syrokomskyi/uni_color_name).
+Load it through `UniPalette` from the `uni_color_name` package, naming the color model the triplets are expressed in.
 
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
+### Recoloring images
 
-Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions")
+```dart
+final palette = UniPalette<int>.file('palettes/faber_castell_36.json', ColorModel.rgb);
 
-Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
+// from a file — any format the `image` package decodes
+final image = await const Dresser().dressFile(File('colorful_swirl.webp'), palette);
+
+// from bytes already in memory
+final image2 = await const Dresser().dressBytes(bytes, palette);
+
+File('result.png').writeAsBytesSync(encodePng(image));
+```
+
+The input stays untouched in format terms — decoding is `image`-package territory — and the caller picks the output encoder. Animated multi-frame sources are recolored frame by frame.
+
+Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
+
+## Platform notes and limitations
+
+The library imports `dart:io` for its file entry points and therefore runs on the Dart VM and Flutter, not in the browser — even though the byte- and image-level operations are platform-neutral.
+
+Recoloring is a per-pixel nearest-color search: cost scales with pixel count, and the cache pays off exactly when the source reuses colors — photographic sources with millions of distinct colors are the slow path.
+
+The distance strategy decides what "nearest" means. The default squared-RGB distance is fast and model-naive; perceptual uniformity is a property of the distance and palette model you choose, not of the package.
+
+## Verification
+
+CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+See [Dart CI](https://github.com/syrokomskyi/replace_palette/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/replace_palette/tree/master/test).
+
+## Contributing
+
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/replace_palette/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/replace_palette/issues) for bug reports and feature proposals.
+
+## Acknowledgements
+
+No additional acknowledgements are recorded for this package.
+
+## License and attribution
+
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/replace_palette/blob/master/LICENSE).
+
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
 [![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[warpgogol®](https://warpgogol.com) · open engineering
