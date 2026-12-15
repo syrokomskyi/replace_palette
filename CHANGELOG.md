@@ -6,6 +6,11 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 ## Unreleased
 
 - Fixed a performance pathology in `Dresser.dress`: the event loop was released every 60 pixels, so a photo spent nearly all the time in timer scheduling (minutes for a large image). The chunk is now 8192 pixels — still responsive, negligible overhead.
+- Corrected color conversion for non-8-bit images by using normalized channels, promoted grayscale images to RGB/RGBA before applying an RGB palette, and recolored indexed images through their palette entries instead of corrupting pixel indices.
+- Made `dressBytes` throw `FormatException` for unsupported or corrupted image bytes instead of a null-check error.
+- Made file input asynchronous and documented mutation, alpha-preservation, and malformed-input contracts.
+- Replaced the assertion-free integration test with golden comparisons and deterministic unit coverage.
+- Removed empty placeholder API files and corrected the example output message.
 - Gave the heavy integration test an explicit timeout.
 
 ## 0.1.4

@@ -86,8 +86,8 @@ The embedded bytes make the smoke path reproducible without asset files. Use `Un
 | Member | Kind | Description |
 | --- | --- | --- |
 | `Dresser` | class | Entry point; constructed with the color-distance strategy. |
-| `dress` | method | Recolors a decoded `Image`, frame by frame and pixel by pixel. |
-| `dressBytes` | method | Decodes image bytes and recolors them. |
+| `dress` | method | Mutates and returns a decoded `Image`, recoloring RGB channels frame by frame and pixel by pixel. |
+| `dressBytes` | method | Decodes image bytes and recolors them; undecodable bytes throw `FormatException`. |
 | `dressFile` | method | Reads an image file and recolors it. |
 | `distance` | parameter | The color-distance strategy; `RgbColorSquareDistance` by default. |
 | `UniPalette` | dependency | Palette type supplied by `uni_color_name`; loaded from JSON arrays of color triplets. |
@@ -149,13 +149,15 @@ final image2 = await const Dresser().dressBytes(bytes, palette);
 File('result.png').writeAsBytesSync(encodePng(image));
 ```
 
-The input stays untouched in format terms — decoding is `image`-package territory — and the caller picks the output encoder. Animated multi-frame sources are recolored frame by frame.
+`dress` mutates and returns the supplied decoded image: RGB channels are replaced in place, alpha is preserved, and the caller picks the output encoder. Channel values are normalized, so non-indexed 8-bit, 16-bit, and floating-point RGB/RGBA images keep their storage format while their colors are compared in the palette's 8-bit RGB space. Grayscale sources are promoted in place to RGB or RGBA because one- and two-channel storage cannot represent a colored palette. Indexed images keep their pixel indices; their palette entries are recolored. Animated multi-frame sources are recolored frame by frame.
 
 Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
 ## Contracts and limitations
 
 The library imports `dart:io` for its file entry points and therefore runs on the Dart VM and Flutter, not in the browser — even though the byte- and image-level operations are platform-neutral.
+
+`dressBytes` throws `FormatException` when the `image` package cannot decode the supplied bytes. File-system failures from `dressFile` are not hidden or converted.
 
 Recoloring is a per-pixel nearest-color search: cost scales with pixel count, and the cache pays off exactly when the source reuses colors — photographic sources with millions of distinct colors are the slow path.
 

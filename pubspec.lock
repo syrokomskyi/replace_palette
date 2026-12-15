@@ -461,10 +461,10 @@ packages:
     dependency: transitive
     description:
       name: wfile
-      sha256: "864315e6dc10515ac8a06d8e2eea660f4be22e367ea2509d99e38be36ab4f31e"
+      sha256: "7ab5e259e6de4fc04be50e0b5126c0edb17e95146cc3e8e736a219e4aa54c54d"
       url: "https://pub.dev"
     source: hosted
-    version: "0.5.5"
+    version: "0.5.6"
   xml:
     dependency: transitive
     description:

@@ -17,7 +17,7 @@ Future<void> main() async {
   for (final fp in filesPalettes) {
     await dress(fileSource, fp);
   }
-  print('✅ Files created in the `example` folder.');
+  print('✅ Files created in the `_output` folder.');
 }
 
 Future<void> dress(String fileSource, String filePalette) async {
@@ -28,14 +28,6 @@ Future<void> dress(String fileSource, String filePalette) async {
   final image =
       await const Dresser().dressFile(File('data/$fileSource.webp'), palette);
   File('../_output/${fileSource}_$filePalette.png')
-    ..createSync(recursive: true)
-    ..writeAsBytesSync(encodePng(image));
-}
-
-Future<void> dressExample() async {
-  final palette = UniPalette<int>.file('my_palette.json', ColorModel.rgb);
-  final image = await const Dresser().dressFile(File('my_image.webp'), palette);
-  File('my_result.png')
     ..createSync(recursive: true)
     ..writeAsBytesSync(encodePng(image));
 }
