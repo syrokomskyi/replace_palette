@@ -1,7 +1,7 @@
 import 'package:image/image.dart';
 import 'package:test/test.dart';
 
-const testGoldenPath = './_output';
+const testGoldenPath = './test/data/goldens';
 
 void testImageEquals(Image a, Image b) {
   expect(b.width, equals(a.width));

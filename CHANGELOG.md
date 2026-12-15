@@ -10,6 +10,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 - Made `dressBytes` throw `FormatException` for unsupported or corrupted image bytes instead of a null-check error.
 - Made file input asynchronous and documented mutation, alpha-preservation, and malformed-input contracts.
 - Replaced the assertion-free integration test with golden comparisons and deterministic unit coverage.
+- Made the golden image fixtures git-tracked test data so clean CI checkouts execute the same comparisons.
 - Removed empty placeholder API files and corrected the example output message.
 - Gave the heavy integration test an explicit timeout.
 

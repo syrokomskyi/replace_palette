@@ -170,8 +170,7 @@ void main() async {
       final image =
           await dresser.dressFile(File('test/data/$fileSource.webp'), palette);
       final expected = decodePng(File(
-        '$testGoldenPath/dresser - some real palettes'
-        '/${fileSource}_$filePalette.png',
+        '$testGoldenPath/${fileSource}_$filePalette.png',
       ).readAsBytesSync())!;
       testImageEquals(expected, image);
     }
