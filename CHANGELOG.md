@@ -1,42 +1,67 @@
 # Changelog
 
-All notable changes to the project `ReplacePalette` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
 
-- Fixed a performance pathology in `Dresser.dress`: the event loop was released every 60 pixels, so a photo spent nearly all the time in timer scheduling (minutes for a large image). The chunk is now 8192 pixels — still responsive, negligible overhead.
-- Corrected color conversion for non-8-bit images by using normalized channels, promoted grayscale images to RGB/RGBA before applying an RGB palette, and recolored indexed images through their palette entries instead of corrupting pixel indices.
-- Made `dressBytes` throw `FormatException` for unsupported or corrupted image bytes instead of a null-check error.
+## 1.0.0
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Widened the `uni_color_model` and `uni_color_name` constraints to accept both the previously published 0.x lines and the 1.x stabilization line.
 - Made file input asynchronous and documented mutation, alpha-preservation, and malformed-input contracts.
-- Replaced the assertion-free integration test with golden comparisons and deterministic unit coverage.
-- Made the golden image fixtures git-tracked test data so clean CI checkouts execute the same comparisons.
+
+### Fixed
+
+- Fixed a severe performance pathology in `Dresser.dress`: the event loop was released every 60 pixels, so large photos spent most of the time in timer scheduling. The chunk is now 8192 pixels, keeping the operation responsive with negligible overhead.
+- Corrected color conversion for non-8-bit images by using normalized channels.
+- Grayscale images are promoted to RGB/RGBA before applying an RGB palette.
+- Indexed images are recolored through their palette entries instead of corrupting pixel indices.
+- `dressBytes` now throws `FormatException` for unsupported or corrupted image bytes instead of a null-check error.
+- Replaced assertion-free integration coverage with golden comparisons and deterministic unit coverage.
+- Made golden image fixtures git-tracked test data so clean CI checkouts execute the same comparisons.
 - Removed empty placeholder API files and corrected the example output message.
 - Gave the heavy integration test an explicit timeout.
 
 ## 0.1.4
 
-- Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
-- Enhanced [Fresher's badge](https://github.com/signmotion/fresher).
+### Docs
+
+- Added the webduet.de link and refreshed the Fresher badge.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.1.3
 
-- Changed the style for shields in `README`.
-- Added a link to [Awesome Flutter](https://github.com/Solido/awesome-flutter) in `example/README`.
-- Stabilized CI for tests.
-- Excluded some folders from the analysis.
-- Updated cover.
+### Docs
+
+- Updated shields, cover art, and the example README.
+
+### CI/Infra
+
+- Stabilized CI test execution and narrowed analysis exclusions.
 
 ## 0.1.2
 
-- Enhanced `README`: added an opening speech in Welcome section, What's New section, shorted sentences, added a link to [CodeTriangle](https://codetriage.com), replaced badges with supported platforms to <https://badgen.net/pub>, etc.
+### Docs
+
+- Iterated on README presentation and platform metadata.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.1.1
 
-- Added a cover.
+### Docs
+
+- Added cover artwork.
 
 ## 0.1.0
+
+### Added
 
 - Initial release.
