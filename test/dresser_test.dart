@@ -18,10 +18,10 @@ void main() async {
       final image = Image(width: 2, height: 1, numChannels: 3)
         ..setPixelRgb(0, 0, 250, 10, 10)
         ..setPixelRgb(1, 0, 10, 250, 10);
-      final palette = UniPalette<int>.iterableInt(
-        const [0xffff0000, 0xff00ff00],
-        ColorModel.rgb,
-      );
+      final palette = UniPalette<int>.iterableInt(const [
+        0xffff0000,
+        0xff00ff00,
+      ], ColorModel.rgb);
 
       final result = await dresser.dress(image, palette);
 
@@ -37,10 +37,10 @@ void main() async {
     test('preserves alpha while replacing RGB channels', () async {
       final image = Image(width: 1, height: 1, numChannels: 4)
         ..setPixelRgba(0, 0, 250, 10, 10, 37);
-      final palette = UniPalette<int>.iterableInt(
-        const [0xffff0000, 0xff00ff00],
-        ColorModel.rgb,
-      );
+      final palette = UniPalette<int>.iterableInt(const [
+        0xffff0000,
+        0xff00ff00,
+      ], ColorModel.rgb);
 
       final result = await dresser.dress(image, palette);
       final pixel = result.getPixel(0, 0);
@@ -51,35 +51,33 @@ void main() async {
       expect(pixel.a, equals(37));
     });
 
-    test('recolors indexed palette entries without corrupting indices',
-        () async {
-      final indexedPalette = PaletteUint8(2, 3)
-        ..setRgb(0, 250, 10, 10)
-        ..setRgb(1, 10, 250, 10);
-      final image = Image(
-        width: 2,
-        height: 1,
-        numChannels: 3,
-        palette: indexedPalette,
-      )
-        ..setPixelIndex(0, 0, 0)
-        ..setPixelIndex(1, 0, 1);
-      final palette = UniPalette<int>.iterableInt(
-        const [0xffff0000, 0xff00ff00],
-        ColorModel.rgb,
-      );
+    test(
+      'recolors indexed palette entries without corrupting indices',
+      () async {
+        final indexedPalette = PaletteUint8(2, 3)
+          ..setRgb(0, 250, 10, 10)
+          ..setRgb(1, 10, 250, 10);
+        final image =
+            Image(width: 2, height: 1, numChannels: 3, palette: indexedPalette)
+              ..setPixelIndex(0, 0, 0)
+              ..setPixelIndex(1, 0, 1);
+        final palette = UniPalette<int>.iterableInt(const [
+          0xffff0000,
+          0xff00ff00,
+        ], ColorModel.rgb);
 
-      final result = await dresser.dress(image, palette);
+        final result = await dresser.dress(image, palette);
 
-      expect(result.getPixelIndex(0, 0), equals(0));
-      expect(result.getPixelIndex(1, 0), equals(1));
-      expect(indexedPalette.getRed(0), equals(0xff));
-      expect(indexedPalette.getGreen(0), equals(0));
-      expect(indexedPalette.getBlue(0), equals(0));
-      expect(indexedPalette.getRed(1), equals(0));
-      expect(indexedPalette.getGreen(1), equals(0xff));
-      expect(indexedPalette.getBlue(1), equals(0));
-    });
+        expect(result.getPixelIndex(0, 0), equals(0));
+        expect(result.getPixelIndex(1, 0), equals(1));
+        expect(indexedPalette.getRed(0), equals(0xff));
+        expect(indexedPalette.getGreen(0), equals(0));
+        expect(indexedPalette.getBlue(0), equals(0));
+        expect(indexedPalette.getRed(1), equals(0));
+        expect(indexedPalette.getGreen(1), equals(0xff));
+        expect(indexedPalette.getBlue(1), equals(0));
+      },
+    );
 
     test('dresses every frame of an animated image', () async {
       final image = Image(width: 1, height: 1, numChannels: 3)
@@ -87,10 +85,10 @@ void main() async {
       final secondFrame = Image(width: 1, height: 1, numChannels: 3)
         ..setPixelRgb(0, 0, 250, 250, 250);
       image.addFrame(secondFrame);
-      final palette = UniPalette<int>.iterableInt(
-        const [0xff000000, 0xffffffff],
-        ColorModel.rgb,
-      );
+      final palette = UniPalette<int>.iterableInt(const [
+        0xff000000,
+        0xffffffff,
+      ], ColorModel.rgb);
 
       final result = await dresser.dress(image, palette);
 
@@ -102,10 +100,10 @@ void main() async {
     test('promotes grayscale images before applying an RGB palette', () async {
       final image = Image(width: 1, height: 1, numChannels: 1)
         ..setPixelR(0, 0, 250);
-      final palette = UniPalette<int>.iterableInt(
-        const [0xff000000, 0xffffffff],
-        ColorModel.rgb,
-      );
+      final palette = UniPalette<int>.iterableInt(const [
+        0xff000000,
+        0xffffffff,
+      ], ColorModel.rgb);
 
       final result = await dresser.dress(image, palette);
       final pixel = result.getPixel(0, 0);
@@ -116,38 +114,36 @@ void main() async {
       expect(pixel.b, equals(0xff));
     });
 
-    test('scales non-8-bit image channels instead of truncating them',
-        () async {
-      final image = Image(
-        width: 2,
-        height: 1,
-        format: Format.uint16,
-        numChannels: 3,
-      )
-        ..setPixelRgb(0, 0, 1000, 1000, 1000)
-        ..setPixelRgb(1, 0, 40000, 40000, 40000);
-      final palette = UniPalette<int>.iterableInt(
-        const [0xff000000, 0xffffffff],
-        ColorModel.rgb,
-      );
+    test(
+      'scales non-8-bit image channels instead of truncating them',
+      () async {
+        final image =
+            Image(width: 2, height: 1, format: Format.uint16, numChannels: 3)
+              ..setPixelRgb(0, 0, 1000, 1000, 1000)
+              ..setPixelRgb(1, 0, 40000, 40000, 40000);
+        final palette = UniPalette<int>.iterableInt(const [
+          0xff000000,
+          0xffffffff,
+        ], ColorModel.rgb);
 
-      final result = await dresser.dress(image, palette);
-      final darkPixel = result.getPixel(0, 0);
-      final lightPixel = result.getPixel(1, 0);
+        final result = await dresser.dress(image, palette);
+        final darkPixel = result.getPixel(0, 0);
+        final lightPixel = result.getPixel(1, 0);
 
-      expect(darkPixel.r, lessThan(100));
-      expect(darkPixel.g, lessThan(100));
-      expect(darkPixel.b, lessThan(100));
-      expect(lightPixel.r, greaterThan(60000));
-      expect(lightPixel.g, greaterThan(60000));
-      expect(lightPixel.b, greaterThan(60000));
-    });
+        expect(darkPixel.r, lessThan(100));
+        expect(darkPixel.g, lessThan(100));
+        expect(darkPixel.b, lessThan(100));
+        expect(lightPixel.r, greaterThan(60000));
+        expect(lightPixel.g, greaterThan(60000));
+        expect(lightPixel.b, greaterThan(60000));
+      },
+    );
 
     test('throws FormatException for undecodable bytes', () async {
-      final palette = UniPalette<int>.iterableInt(
-        const [0xff000000, 0xffffffff],
-        ColorModel.rgb,
-      );
+      final palette = UniPalette<int>.iterableInt(const [
+        0xff000000,
+        0xffffffff,
+      ], ColorModel.rgb);
 
       await expectLater(
         dresser.dressBytes(Uint8List.fromList(const [0, 1, 2, 3]), palette),
@@ -167,11 +163,14 @@ void main() async {
         'test/data/palettes/$filePalette.json',
         ColorModel.rgb,
       );
-      final image =
-          await dresser.dressFile(File('test/data/$fileSource.webp'), palette);
-      final expected = decodePng(File(
-        '$testGoldenPath/${fileSource}_$filePalette.png',
-      ).readAsBytesSync())!;
+      final image = await dresser.dressFile(
+        File('test/data/$fileSource.webp'),
+        palette,
+      );
+      final expected = decodePng(
+        File('$testGoldenPath/${fileSource}_$filePalette.png')
+            .readAsBytesSync(),
+      )!;
       testImageEquals(expected, image);
     }
 

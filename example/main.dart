@@ -25,8 +25,10 @@ Future<void> dress(String fileSource, String filePalette) async {
     'palettes/$filePalette.json',
     ColorModel.rgb,
   );
-  final image =
-      await const Dresser().dressFile(File('data/$fileSource.webp'), palette);
+  final image = await const Dresser().dressFile(
+    File('data/$fileSource.webp'),
+    palette,
+  );
   File('../_output/${fileSource}_$filePalette.png')
     ..createSync(recursive: true)
     ..writeAsBytesSync(encodePng(image));
