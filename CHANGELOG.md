@@ -9,7 +9,7 @@ All notable changes to this project are documented here. Entries are grouped by 
 ### Changed
 
 - Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
-- Widened the `uni_color_model` and `uni_color_name` constraints to accept both the previously published 0.x lines and the 1.x stabilization line.
+- Narrowed the `uni_color_model` and `uni_color_name` constraints to the 1.x stabilization line for publication, preventing mixed 0.x/1.x resolution across the fleet API surface.
 - Made file input asynchronous and documented mutation, alpha-preservation, and malformed-input contracts.
 
 ### Fixed
