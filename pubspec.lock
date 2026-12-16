@@ -161,14 +161,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.0"
-  json_dart:
-    dependency: transitive
-    description:
-      name: json_dart
-      sha256: "3f8f2974bdb3d07c196b8d151e30bd25dc2df6168cd760b86d5a05355848c7ce"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.1.0"
   lints:
     dependency: "direct dev"
     description:
@@ -225,14 +217,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.9.1"
-  petitparser:
-    dependency: transitive
-    description:
-      name: petitparser
-      sha256: e26319313eacfffd9bd6050936e8f737348774320a1413df686c5568abfa14f8
-      url: "https://pub.dev"
-    source: hosted
-    version: "7.3.0"
   pool:
     dependency: transitive
     description:
@@ -381,34 +365,26 @@ packages:
     dependency: "direct main"
     description:
       name: uni_color_model
-      sha256: "1e60e7823033df0e413cda4e4e87dc7e972e2205151c1b4e760e80b5ab71e884"
+      sha256: be7e313af9e523ca9522de0a2a0a907bc790e3bbb46be70385da8162f9db2878
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.0"
+    version: "1.2.0"
   uni_color_name:
     dependency: "direct main"
     description:
       name: uni_color_name
-      sha256: "9f8e7028a585ce98bc8ffc0793b4a7afc6f6bdddee4639aeccb01036856bbfd2"
+      sha256: fe9ac0ba23f4778deeb1296e16d41ff822ddadab38c0b4e81cbaabefa744eef1
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.0"
+    version: "1.1.1"
   uni_color_palette:
     dependency: transitive
     description:
       name: uni_color_palette
-      sha256: "31ab2579e974a0f170955a13d52cac6e26555fe28dd93ecd18c4e30fd6331ec2"
+      sha256: "3ae6373f3b89789a80a6265f34820f2a72a304c87f53ec3db18f842b14789c85"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.0"
-  vector_math:
-    dependency: transitive
-    description:
-      name: vector_math
-      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.4.4"
+    version: "1.1.1"
   vm_service:
     dependency: transitive
     description:
@@ -457,22 +433,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.1"
-  wfile:
-    dependency: transitive
-    description:
-      name: wfile
-      sha256: f305d1b741d2359ca3acf1be99df532a9ae3d42edaf39eba9abc4b942b85b6c7
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.1.0"
-  xml:
-    dependency: transitive
-    description:
-      name: xml
-      sha256: e50aca797a31e0cc84de6fad87088c28adc6ea9f0cc41528c4218024e2253f59
-      url: "https://pub.dev"
-    source: hosted
-    version: "7.2.0"
   yaml:
     dependency: transitive
     description:
